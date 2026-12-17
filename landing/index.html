@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- URL chính thức: https://gungazl.vplay.vn/dangkysom · ảnh share chính thức chờ anh Big gửi (đang dùng ảnh tạm) -->
+  <title>Gun Gà ZL - Huyền thoại bắn súng toạ độ</title>
+  <meta name="claude:search" content="Bản demo landing đăng ký sớm game bắn súng toạ độ Gun Gà ZL. Người xem đập lu nhận quà theo ngày, làm nhiệm vụ nhận điểm, chơi minigame hứng gà, đổi quà theo mốc và xem bảng xếp hạng. Giao diện hoạt hình màu vàng cam, có nút DEMO để đổi trạng thái." />
+  <meta name="description" content="Gun Gà ZL - Huyền thoại game bắn súng toạ độ. Vào game nhận FREE trang phục Big Daddy cùng Én và Ô Kê Chan" />
+  <link rel="canonical" href="https://gungazl.vplay.vn/dangkysom" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/img/d/appicon.png" />
+  <meta name="theme-color" content="#ffd23a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vplay" />
+  <meta property="og:url" content="https://gungazl.vplay.vn/dangkysom" />
+  <meta property="og:title" content="Gun Gà ZL - Huyền thoại bắn súng toạ độ" />
+  <meta property="og:description" content="Gun Gà ZL - Huyền thoại game bắn súng toạ độ. Vào game nhận FREE trang phục Big Daddy cùng Én và Ô Kê Chan" />
+  <meta property="og:image" content="https://gungazl.vplay.vn/dangkysom/assets/img/share-tam.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gun Gà ZL - Huyền thoại bắn súng toạ độ" />
+  <meta name="twitter:description" content="Gun Gà ZL - Huyền thoại game bắn súng toạ độ. Vào game nhận FREE trang phục Big Daddy cùng Én và Ô Kê Chan" />
+  <meta name="twitter:image" content="https://gungazl.vplay.vn/dangkysom/assets/img/share-tam.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<!--
+  Prototype dựng theo bộ thiết kế "Thiết kế giao diện game gungun" (Landing web.psd 1920px, Landing mobile.psd 768px)
+  và cập nhật theo Figma S001 (16/12/2026) + biên bản họp 15/12/2026 – áp dụng cho cả web và mobile web.
+  Mọi vị trí lấy theo toạ độ PSD (xem LAYOUT trong assets/js/app.js) và co giãn theo chiều rộng màn hình.
+  Phần KHÔNG có trong thiết kế được đánh dấu class .nodesign (viền nét đứt khi bật ?note=1) – cần order designer bổ sung.
+-->
+
+<!-- ===== MOBILE: thanh menu trên cùng (thiết kế: thanh menu) ===== -->
+<header class="mhead only-mob" id="mhead">
+  <img class="mhead__icon" src="assets/img/d/appicon.png" alt="Gun Gà ZL" data-nav="hero" />
+  <button class="brick mhead__dl" data-act="sidetoggle" aria-expanded="false"><img src="assets/img/d/btn-brick.png" alt="" /><span>Tải game</span></button>
+  <div class="mhead__acc" id="accMob"></div>
+  <button class="mhead__burger" id="burger" aria-label="Mở menu"><i></i><i></i><i></i></button>
+</header>
+
+<!-- ===== MOBILE: menu dọc (thiết kế: thanh-menu-doc) ===== -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__bg" data-drawer-close></div>
+  <div class="drawer__panel">
+    <img src="assets/img/d/drawer-mob.png" alt="" />
+    <button class="drawer__x" data-drawer-close aria-label="Đóng"></button>
+    <button class="drawer__it" style="--t:285" data-nav="hero" data-drawer-close>Trang chủ</button>
+    <button class="drawer__it" style="--t:405" data-open="rules" data-drawer-close>Thể lệ</button>
+    <button class="drawer__it" style="--t:525" data-open="history" data-drawer-close>Lịch sử</button>
+    <button class="drawer__it" style="--t:648" data-action="nap" data-drawer-close>Nạp đầu</button>
+    <button class="drawer__it" style="--t:770" data-action="quatai" data-drawer-close>Quà tải trước</button>
+    <button class="drawer__it" style="--t:885" data-nav="milestones" data-drawer-close>Mốc quà</button>
+  </div>
+</div>
+
+<!-- ===== WEB: thanh công cụ cuộn toàn trang (thiết kế: Group 91 – icon dọc trái) ===== -->
+<nav class="rail only-web" id="rail" aria-label="Điều hướng trang">
+  <button data-nav="hero" data-k="railHome" title="Trang chủ"><img src="assets/img/d/rail-home.png" alt="Trang chủ" /><b>Trang chủ</b></button>
+  <button data-nav="jars" data-k="railOke" title="Đập lu"><img src="assets/img/d/rail-oke.png" alt="Đập lu" /><b>Đập lu tung quà</b></button>
+  <button data-nav="tasks" data-k="railDevil" title="Nhiệm vụ"><img src="assets/img/d/rail-devil.png" alt="Nhiệm vụ" /><b>Nhiệm vụ nhận điểm</b></button>
+  <button data-nav="game" data-k="railEn" title="Hứng gà"><img src="assets/img/d/rail-en.png" alt="Hứng gà" /><b>Hứng gà lột điểm</b></button>
+  <button data-nav="milestones" data-k="railPirate" title="Mốc đổi quà"><img src="assets/img/d/rail-pirate.png" alt="Mốc quà" /><b>Mốc đổi quà</b></button>
+  <button data-nav="ranking" data-k="railSkull" title="Bảng xếp hạng"><img src="assets/img/d/rail-skull.png" alt="BXH" /><b>Bảng xếp hạng</b></button>
+</nav>
+
+<!-- ===== WEB: thanh tải game bên phải (thiết kế: Thanh cuộn) ===== -->
+<aside class="side" id="side" aria-label="Tải game">
+  <!-- Figma 16/12: bỏ nút Đăng ký sớm (QĐ-02), thêm nút Thể lệ ở cuối thanh.
+       17/12: web có tab thu gọn / mở thanh (nhớ lựa chọn); mobile mở bằng nút TẢI GAME, đóng bằng nút X hoặc chạm ra ngoài -->
+  <button class="side__tab only-web" data-act="sidecollapse" aria-expanded="true" aria-label="Thu gọn / mở thanh tải game"><i></i><b>Tải game</b></button>
+  <button class="side__x only-mob" data-act="sideclose" aria-label="Đóng"></button>
+  <img src="assets/img/d/sidebar2.png" alt="Tải game" />
+  <button class="hot" style="--x:42;--y:228;--w:138;--h:46" data-store="ios" title="App Store"></button>
+  <button class="hot" style="--x:42;--y:285;--w:138;--h:46" data-store="android" title="Google Play"></button>
+  <button class="hot" style="--x:42;--y:341;--w:138;--h:46" data-store="apk" title="Tải APK"></button>
+  <button class="hot" style="--x:42;--y:397;--w:138;--h:46" data-link="group" title="Group Facebook"></button>
+  <button class="hot" style="--x:42;--y:453;--w:138;--h:46" data-link="fanpage" title="Fanpage Facebook"></button>
+  <button class="hot" style="--x:32;--y:529;--w:158;--h:53" data-open="rules" title="Thể lệ"></button>
+</aside>
+
+<main class="stage" id="stage">
+  <img class="bg" id="bg" alt="" />
+
+  <!-- TRANG 1 -->
+  <section id="hero" class="sec-anchor" data-k="secHero"></section>
+  <img class="abs" id="heroBack" data-k="heroBack" alt="" />
+  <img class="abs char" id="charOke" data-k="charOke" src="assets/img/d/char-oke.png" alt="Ô Kê Chan" />
+  <img class="abs char" id="charBig" data-k="charBig" src="assets/img/d/char-bigdaddy.png" alt="Big Daddy" />
+  <img class="abs char" id="charEn" data-k="charEn" src="assets/img/d/char-en.png" alt="Én" />
+  <img class="abs" id="heroFront" data-k="heroFront" alt="Bắn cực cháy – Gáy cực căng" />
+  <div class="abs fx" id="fx" data-k="heroFx"></div>
+  <div class="abs only-web" id="accWeb" data-k="acc"></div>
+  <!-- Art trang trí (tách từ thiết kế) – chạy animation nhẹ -->
+  <img class="abs deco only-web" data-k="decoShark" src="assets/img/d/deco-shark.png" alt="" />
+  <img class="abs deco only-web" data-k="decoPink" src="assets/img/d/deco-pink.png" alt="" />
+  <img class="abs deco only-web" data-k="decoPirate" src="assets/img/d/deco-pirate.png" alt="" />
+  <img class="abs deco only-web" data-k="decoCat" src="assets/img/d/deco-cat.png" alt="" />
+  <img class="abs deco deco--breath only-web" data-k="decoRed" src="assets/img/d/deco-redhair.png" alt="" />
+
+  <!-- TRANG 2: Đập lu -->
+  <section id="jars" class="sec-anchor" data-k="secJars"></section>
+  <!-- 17/12: KHÔNG có Lịch sử đập lu – giftcode xem lại qua nút "Xem quà" dưới lu đã đập -->
+  <div id="jarGrid"></div>
+
+  <!-- TRANG 3: Nhiệm vụ -->
+  <section id="tasks" class="sec-anchor" data-k="secTasks"></section>
+  <button class="abs brick rv" data-sec="tasks" data-k="lichsu" data-open="history"><img src="assets/img/d/btn-lichsu2.png" alt="Lịch sử nhận điểm" /></button>
+  <div class="bar rv" data-sec="tasks" id="bar1"></div>
+  <div id="taskList"></div>
+
+  <!-- TRANG 4: Minigame -->
+  <section id="game" class="sec-anchor" data-k="secGame"></section>
+  <button class="abs brick rv" data-sec="game" data-k="huongdan" data-open="legend"><img src="assets/img/d/btn-huongdan.png" alt="Hướng dẫn minigame" /></button>
+  <!-- Figma "Khung Game 1": khung + nền chiến trường (nền đặt trong vùng chơi, canvas trong suốt) -->
+  <img class="abs only-web gframe rv" data-sec="game" data-k="frame" src="assets/img/d/game-frame-fig.png" alt="" />
+  <div class="abs board rv" data-sec="game" data-k="board" id="board">
+    <canvas id="gameCanvas"></canvas>
+    <!-- Figma Frame 58 (còn lượt) / 63 (hết lượt – nút xám) / 64 (khách – Đăng nhập ngay) -->
+    <div class="ov ov--start" id="gameOverlay">
+      <div class="ov__art"><img class="a-devil" src="assets/img/d/g-devil.png" alt="" /><img class="a-en" src="assets/img/d/g-en.png" alt="" /><img class="a-oke" src="assets/img/d/g-oke.png" alt="" /><img class="a-sack" src="assets/img/d/g-sack.png" alt="" /></div>
+      <div class="ov__side">
+        <p class="ov__txt">Nhấn giữ <b class="g">túi đồ</b> và kéo sang trái/phải để hứng gà.<br/>Hứng phải <b class="p">quỷ tím</b> là thua!</p>
+        <button class="hexbtn" id="gameStart"><span>Bắt đầu chơi</span></button>
+        <p class="ov__note" id="gameNote"></p>
+      </div>
+    </div>
+    <!-- Figma Frame 60 (thua – còn lượt) / 62 (thua – hết lượt); thắng (đạt 200) dùng banner Chiến thắng -->
+    <div class="ov ov--result" id="gameResult" hidden>
+      <img class="ov__devil" src="assets/img/d/g-devil.png" alt="" />
+      <img class="ov__banner" id="resBanner" alt="" />
+      <p class="ov__ttl" id="resTtl">Trúng quỷ tím!</p>
+      <p class="ov__pts" id="resPts"></p>
+      <p class="ov__left" id="resLeft"></p>
+      <button class="hexbtn" id="resBtn"><span>Chơi tiếp</span></button>
+    </div>
+  </div>
+  <!-- QĐ-06: bỏ hiển thị lượt chơi trong khung; điểm của lượt hiển thị góc trên trái khung KHI ĐANG CHƠI (Figma Frame 61) -->
+  <div class="abs hud hud--pill" data-k="hudScore" hidden><span><b id="gScore">0</b> điểm</span></div>
+
+  <!-- TRANG 5: Mốc đổi quà -->
+  <section id="milestones" class="sec-anchor" data-k="secMs"></section>
+  <div id="cards"></div>
+  <div class="bar bar--ms only-web rv" data-sec="ms" id="bar2"></div>
+  <button class="abs brick rv" data-sec="ms" data-k="giftHist" data-open="gifthist"><img src="assets/img/d/btn-lichsu2.png" alt="Lịch sử đổi quà" /></button>
+  <div id="msScroll" class="ms-scroll only-mob"><div id="msInner" class="ms-inner"></div></div>
+
+  <!-- TRANG 6: BXH -->
+  <section id="ranking" class="sec-anchor" data-k="secRank"></section>
+  <img class="abs rv" data-sec="ranking" data-k="glow" src="assets/img/d/rank-glow.png" alt="" />
+  <img class="abs rv" data-sec="ranking" data-k="podium" src="assets/img/d/podium.png" alt="" />
+  <div class="abs pod rv" data-sec="ranking" data-k="f3" id="pod3" style="--i:2"></div>
+  <div class="abs pod rv" data-sec="ranking" data-k="f2" id="pod2" style="--i:1"></div>
+  <div class="abs pod pod--1 rv" data-sec="ranking" data-k="f1" id="pod1"></div>
+  <!-- Figma Frame 4: bảng STT | Nhân vật | Điểm, hàng kem bo tròn, dòng My rank vàng cố định cuối bảng -->
+  <div class="abs rtable rv" data-sec="ranking" data-k="table" id="rtable" style="--i:2">
+    <div class="rtable__head"><span>STT</span><span>Nhân vật</span><span>Điểm</span></div>
+    <div class="rtable__body" id="rankRows"></div>
+    <div class="rtable__me" id="rankMe"></div>
+  </div>
+  <!-- Figma Frame 8/76: BXH chưa có người chơi hoặc chỉ có tối đa 3 người (top 3 trên bục) → art Ô Kê Chan & Én thay cho bảng -->
+  <div class="abs rank-empty rv" data-sec="ranking" data-k="rankEmpty" id="rankEmpty" hidden><img src="assets/img/d/char-oke.png" alt="" /><img src="assets/img/d/char-en.png" alt="" /></div>
+</main>
+
+<!-- FOOTER: 17/12 chỉ giữ dòng bản quyền -->
+<footer class="foot" id="footer"><p>© 2026 Vlive · Vplay</p></footer>
+
+<!-- QĐ-14: art Big Daddy di chuyển trên landing; bấm vào thì biến mất, tải lại trang thì xuất hiện lại.
+     Art chính thức cập nhật sau buổi chụp ảnh 19/12 -->
+<button class="promo" id="promo" data-open="promo" aria-label="Big Daddy"><img src="assets/img/d/promo-bigdaddy.png" alt="Vào game nhận FREE trang phục Big Daddy" /></button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal__bg" data-close></div>
+  <div class="modal__card" id="modalCard"></div>
+</div>
+<div class="toasts" id="toastHost" aria-live="polite"></div>
+
+<div class="demo" id="demo">
+  <button class="demo__toggle" id="demoToggle">DEMO</button>
+  <div class="demo__panel">
+    <p class="demo__title">Giả lập dữ liệu</p>
+    <label>Ngày <input type="range" min="1" max="7" id="demoDay" /> <b id="demoDayVal"></b></label>
+    <button data-demo="points">+1.000 điểm</button>
+    <button data-demo="friend">Giả lập 1 bạn đăng nhập qua link mời</button>
+    <button data-demo="newday">Sang ngày mới</button>
+    <button data-demo="emptyrank">BXH: đầy đủ → 3 người → chưa có ai</button>
+    <button data-demo="note">Bật/tắt đánh dấu phần chưa có thiết kế</button>
+    <button data-demo="reset" class="danger">Xoá toàn bộ dữ liệu</button>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
